@@ -114,6 +114,26 @@ def owner_dashboard(request):
     return render(request, 'owner_dashboard.html', context)
 
 
+
+def product_management(request):
+    if "owner_id" not in request.session:
+        return redirect("owner_login")
+
+    products = Product.objects.all()
+
+    return render(request, "product_management.html", {
+        "products": products,
+    })
+
+def total_orders(request):
+    if "owner_id" not in request.session:
+        return redirect("owner_login")
+
+    orders = Order.objects.all().order_by("-created_at")
+
+    return render(request, "total_orders.html", {
+        "orders": orders
+    })
 # Add Size
 def add_size(request):
     if "owner_id" not in request.session:

@@ -976,4 +976,8 @@ def user_profile(request):
         'user_data': user_data
     })
 
-    
+def delivery_map(request):
+    if not request.session.get("user_id"):
+        return redirect("user_login")
+
+    return render(request, "delivery_map.html")

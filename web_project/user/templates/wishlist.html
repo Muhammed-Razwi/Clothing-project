@@ -1,3 +1,4 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -251,6 +252,8 @@
             color: white;
         }
 
+        /* LOGO */
+
         .logo-container {
             margin-right: -25px;
             position: absolute;
@@ -325,8 +328,6 @@
 
                 <ul class="navbar-nav ms-auto align-items-lg-center">
 
-                    <!-- HOME OPTION -->
-
                     <li class="nav-item">
                         <a class="nav-link"
                            href="{% url 'user_dashboard' %}">
@@ -334,16 +335,12 @@
                         </a>
                     </li>
 
-                    <!-- CART OPTION -->
-
                     <li class="nav-item">
                         <a class="nav-link cart-link"
                            href="{% url 'user_cart' %}">
                             🛒 Cart
                         </a>
                     </li>
-
-                    <!-- LOGOUT OPTION -->
 
                     <li class="nav-item">
                         <a class="nav-link logout-link"
@@ -387,36 +384,6 @@
             </p>
 
         </div>
-
-
-        <!-- AJAX MESSAGE AREA -->
-
-        <div id="cart-message"
-             class="alert d-none"
-             role="alert">
-        </div>
-
-
-        <!-- DJANGO MESSAGES -->
-
-        {% if messages %}
-
-            {% for message in messages %}
-
-                <div class="alert alert-success alert-dismissible fade show">
-
-                    {{ message }}
-
-                    <button type="button"
-                            class="btn-close"
-                            data-bs-dismiss="alert">
-                    </button>
-
-                </div>
-
-            {% endfor %}
-
-        {% endif %}
 
 
         <!-- WISHLIST PRODUCTS -->
@@ -502,9 +469,7 @@
 
                                     <button type="submit"
                                             class="add-cart-btn">
-
                                         🛒 Add to Cart
-
                                     </button>
 
                                 </form>
@@ -543,9 +508,7 @@
 
                                     <button type="submit"
                                             class="remove-btn">
-
                                         ♥ Remove from Wishlist
-
                                     </button>
 
                                 </form>
@@ -655,26 +618,7 @@
         });
 
 
-        // MESSAGE FUNCTION
-
-        function showCartMessage(message, type = "success") {
-
-            const messageBox = document.getElementById("cart-message");
-
-            messageBox.textContent = message;
-            messageBox.classList.remove("d-none", "alert-success", "alert-danger");
-            messageBox.classList.add("alert-" + type);
-
-            window.clearTimeout(messageBox.hideTimer);
-
-            messageBox.hideTimer = window.setTimeout(function() {
-                messageBox.classList.add("d-none");
-            }, 3000);
-
-        }
-
-
-        // READ DJANGO RESPONSE
+        // SEND CART REQUEST WITHOUT DISPLAYING MESSAGES
 
         async function sendCartRequest(url, formData) {
 
@@ -715,7 +659,7 @@
         }
 
 
-        // ADD TO CART: CHANGE BUTTON INTO QUANTITY CONTROL
+        // ADD TO CART
 
         document.querySelectorAll(".add-cart-form").forEach(function(form) {
 
@@ -747,13 +691,7 @@
                     form.classList.add("d-none");
                     quantityControl.classList.remove("d-none");
 
-                    showCartMessage(
-                        data.message || "Product added to cart successfully!"
-                    );
-
                 } catch (error) {
-
-                    showCartMessage(error.message, "danger");
 
                     button.innerHTML = originalText;
                     button.disabled = false;
@@ -809,13 +747,9 @@
 
                     quantityDisplay.textContent = quantity;
 
-                    showCartMessage(
-                        data.message || "Cart quantity updated successfully!"
-                    );
-
                 } catch (error) {
 
-                    showCartMessage(error.message, "danger");
+                    // Keep the existing quantity if the request fails.
 
                 } finally {
 

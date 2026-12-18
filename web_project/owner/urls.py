@@ -15,6 +15,14 @@ urlpatterns =[
         views.owner_dashboard,
         name="owner_dashboard"
     ),
+    path(
+    'total-orders/',
+    views.total_orders,
+    name='total_orders'
+),
+
+    path(
+"product-management/",views.product_management,name="product_management"),
     path('delete-order/<int:order_id>/', views.delete_order, name='delete_order'),
     path('size/add/', views.add_size, name='add_size'),
     path('size/edit/<int:id>/', views.edit_size, name='edit_size'),

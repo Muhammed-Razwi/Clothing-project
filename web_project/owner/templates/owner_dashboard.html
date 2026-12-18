@@ -44,12 +44,8 @@
         /* PAGE ANIMATIONS */
 
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         @keyframes slideDown {
@@ -218,6 +214,29 @@
 
         .summary-card:hover .summary-icon {
             transform: rotate(-8deg) scale(1.12);
+        }
+
+        /* CLICKABLE SUMMARY CARDS */
+
+        .summary-card-link {
+            display: block;
+            height: 100%;
+            text-decoration: none;
+            color: inherit;
+            border-radius: 14px;
+        }
+
+        .summary-card-link .summary-card {
+            cursor: pointer;
+        }
+
+        .summary-card-link:focus-visible {
+            outline: 3px solid var(--brown);
+            outline-offset: 4px;
+        }
+
+        .summary-card-link:hover {
+            color: inherit;
         }
 
         /* MANAGEMENT CARDS */
@@ -618,44 +637,119 @@
 
         <div class="row g-3 mb-5">
 
-            <div class="col-6 col-md-4 col-xl-2">
-                <div class="summary-card">
-                    <div class="summary-icon">📦</div>
-                    <div class="summary-label mt-3">Total Orders</div>
-                    <div class="summary-number">{{ orders|length }}</div>
-                </div>
-            </div>
+            <!-- CLICKABLE TOTAL ORDERS CARD -->
 
             <div class="col-6 col-md-4 col-xl-2">
-                <div class="summary-card">
-                    <div class="summary-icon">👕</div>
-                    <div class="summary-label mt-3">Products</div>
-                    <div class="summary-number">{{ products|length }}</div>
-                </div>
+
+                <a href="{% url 'total_orders' %}"
+                   class="summary-card-link"
+                   aria-label="Open Total Orders">
+
+                    <div class="summary-card">
+
+                        <div class="summary-icon">📦</div>
+
+                        <div class="summary-label mt-3">
+                            Total Orders
+                        </div>
+
+                        <div class="summary-number">
+                            {{ orders|length }}
+                        </div>
+
+                    </div>
+
+                </a>
+
             </div>
 
+
+            <!-- CLICKABLE PRODUCTS CARD -->
+
             <div class="col-6 col-md-4 col-xl-2">
+
+                <a href="{% url 'product_management' %}" class="summary-card-link"
+                    aria-label="Open Product Management">
+
+                    <div class="summary-card">
+
+                        <div class="summary-icon">👕</div>
+
+                        <div class="summary-label mt-3">
+                            Products
+                        </div>
+
+                        <div class="summary-number">
+                            {{ products|length }}
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- CATEGORIES CARD -->
+
+            <div class="col-6 col-md-4 col-xl-2">
+
                 <div class="summary-card">
+
                     <div class="summary-icon">🗂️</div>
-                    <div class="summary-label mt-3">Categories</div>
-                    <div class="summary-number">{{ categories|length }}</div>
+
+                    <div class="summary-label mt-3">
+                        Categories
+                    </div>
+
+                    <div class="summary-number">
+                        {{ categories|length }}
+                    </div>
+
                 </div>
+
             </div>
 
+
+            <!-- SIZES CARD -->
+
             <div class="col-6 col-md-4 col-xl-2">
+
                 <div class="summary-card">
+
                     <div class="summary-icon">📏</div>
-                    <div class="summary-label mt-3">Sizes</div>
-                    <div class="summary-number">{{ sizes|length }}</div>
+
+                    <div class="summary-label mt-3">
+                        Sizes
+                    </div>
+
+                    <div class="summary-number">
+                        {{ sizes|length }}
+                    </div>
+
                 </div>
+
             </div>
 
+
+            <!-- COLOURS CARD -->
+
             <div class="col-6 col-md-4 col-xl-2">
+
                 <div class="summary-card">
+
                     <div class="summary-icon">🎨</div>
-                    <div class="summary-label mt-3">Colours</div>
-                    <div class="summary-number">{{ colours|length }}</div>
+
+                    <div class="summary-label mt-3">
+                        Colours
+                    </div>
+
+                    <div class="summary-number">
+                        {{ colours|length }}
+                    </div>
+
                 </div>
+
             </div>
 
         </div>

@@ -42,6 +42,9 @@ urlpatterns =[
 
     path('profile/', views.user_profile, name='user_profile'),
 
+    path("delivery-map/", views.delivery_map, name="delivery_map"),
+
+    
     
 path(
     'add-to-cart/<int:product_id>/',
